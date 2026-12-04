@@ -6,7 +6,7 @@ Sorteador de agentes de Valorant desenvolvido com HTML, CSS e JavaScript puro.
 
 - Sorteio aleatório por função ou entre todos os agentes cadastrados.
 - Evita repetição imediata quando há mais de uma opção.
-- Histórico dos últimos dez sorteios durante a sessão, com opção de limpar.
+- Histórico dos últimos dez sorteios armazenados localmente no navegador, com opção de limpar. Quando o armazenamento está indisponível, o histórico funciona apenas durante a sessão.
 - Interface responsiva e acessível por teclado.
 
 ## Como executar
