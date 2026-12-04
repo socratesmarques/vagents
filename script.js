@@ -7,10 +7,17 @@ const groups = {
 };
 const agents = Object.entries(groups).flatMap(([role,names]) => names.map(name => ({name,role})));
 const role = document.getElementById("role");
-const history = [];
+const storageKey = "vagents.history.v1";
+function loadHistory() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey) || "[]");
+    return Array.isArray(saved) ? saved.filter(item => item && agents.some(a => a.name === item.name && a.role === item.role)).slice(0, 10) : [];
+  } catch { return []; }
+}
+const history = loadHistory();
 const list = document.getElementById("history");
 const empty = document.getElementById("empty");
-let last = null;
+let last = history[0] || null;
 function renderHistory() {
   list.replaceChildren();
   for (const item of history) {
@@ -19,6 +26,8 @@ function renderHistory() {
     list.append(li);
   }
   empty.hidden = history.length > 0;
+  document.getElementById("clear").disabled = history.length === 0;
+  try { localStorage.setItem(storageKey, JSON.stringify(history)); } catch { /* Storage may be unavailable. */ }
 }
 document.getElementById("draw").addEventListener("click", () => {
   let pool = agents.filter(a => role.value === "Todos" || a.role === role.value);
@@ -35,3 +44,4 @@ document.getElementById("clear").addEventListener("click", () => {
   history.length = 0;
   renderHistory();
 });
+renderHistory();
