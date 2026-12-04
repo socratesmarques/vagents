@@ -1,17 +1,24 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vagents</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Sorteie seu próximo agente de Valorant por função.">
+<title>Vagents | Sorteador de agentes</title>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
 </head>
 <body>
-    <div class="container">
-        <h1>VAGENTS</h1>s
-        <p>Sorteador de agentes de valorant!</p>
-
-    </div>
-    <script src="script.js"></script>
-</body>
-</html>
+<main class="container">
+<header><span class="eyebrow">SORTEADOR DE AGENTES</span><h1>V<span>AGENTS</span></h1><p>Escolha uma função e descubra seu próximo agente.</p></header>
+<section class="panel" aria-labelledby="filter-title">
+<h2 id="filter-title">Selecione a função</h2>
+<label for="role">Função do agente</label>
+<select id="role"><option value="Todos">Todas as funções</option><option>Duelista</option><option>Controlador</option><option>Iniciador</option><option>Sentinela</option></select>
+<div class="result" aria-live="polite"><span id="agent-role">PRONTO PARA SORTEAR</span><h2 id="agent">?</h2></div>
+<button id="draw" type="button">Sortear agente</button>
+</section>
+<section class="panel"><div class="history-header"><h2>Histórico</h2><button id="clear" class="secondary" type="button">Limpar</button></div><p id="empty">Nenhum agente sorteado ainda.</p><ol id="history"></ol></section>
+<footer>Projeto de fãs, sem vínculo com a Riot Games.</footer>
+</main>
+</body></html>
